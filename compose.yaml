@@ -1,5 +1,4 @@
 services:
-  # Servicio web Laravel
   web:
     build: .
     container_name: webserver
@@ -13,6 +12,8 @@ services:
       - web_network
     depends_on:
       - db
+    restart: always
+
   # Servicio PostgreSQL
   db:
     image: postgres:17
@@ -27,7 +28,7 @@ services:
       - web_network
     restart: always
 
-  # Interfaz web para administrar PostgreSQL "comentario para el commit"
+  # Interfaz web para administrar PostgreSQL
   cloudbeaver:
     image: dbeaver/cloudbeaver:latest
     container_name: dbeaver
@@ -40,6 +41,21 @@ services:
     restart: always
     depends_on:
       - db
+
+  # Servicio de Frontend (Node.js + Vite)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: frontend_vite
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "5173:5173"
+    networks:
+      - web_network
+    restart: always
+    command: sh -c "npm install && npm run build && tail -f /dev/null"
 
 volumes:
   database_data:
