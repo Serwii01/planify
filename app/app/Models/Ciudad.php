@@ -15,4 +15,9 @@ class Ciudad extends Model
     {
         return $this->hasMany(Usuario::class);
     }
+
+    public function actividades(): HasMany
+    {
+        return $this->hasMany(Actividad::class);
+    }
 }
