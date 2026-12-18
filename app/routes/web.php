@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CiudadController;
+use App\Http\Controllers\RolController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,9 +14,31 @@ Route::get('/principal', function () {
 })->middleware(['auth', 'verified'])->name('principal');
 
 Route::middleware('auth')->group(function () {
+
+    // Perfil de usuario
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Operaciones exclusivas de administradores
+    Route::middleware('can:administrar')->group(function () {
+        Route::resource('ciudades', CiudadController::class)
+            ->parameters(['ciudades' => 'ciudad'])
+            ->except(['index', 'show']);
+
+        Route::resource('roles', RolController::class)
+            ->parameters(['roles' => 'rol'])
+            ->except(['index', 'show']);
+    });
+
+    // Consultas disponibles para usuarios autenticados
+    Route::resource('ciudades', CiudadController::class)
+        ->parameters(['ciudades' => 'ciudad'])
+        ->only(['index', 'show']);
+
+    Route::resource('roles', RolController::class)
+        ->parameters(['roles' => 'rol'])
+        ->only(['index', 'show']);
 });
 
 require __DIR__.'/auth.php';
