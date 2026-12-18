@@ -14,7 +14,7 @@ class Actividad extends Model
     protected $fillable = [
         'titulo', 'descripcion', 'fecha_hora_inicio', 'ubicacion',
         'latitud', 'longitud', 'aforo', 'predeterminada',
-        'tipo_actividad_id', 'creado_por_id',
+        'tipo_actividad_id', 'ciudad_id', 'creado_por_id',
     ];
 
     protected function casts(): array
@@ -28,6 +28,11 @@ class Actividad extends Model
     public function tipoActividad(): BelongsTo
     {
         return $this->belongsTo(TipoActividad::class);
+    }
+
+    public function ciudad(): BelongsTo
+    {
+        return $this->belongsTo(Ciudad::class);
     }
 
     public function creadoPor(): BelongsTo
