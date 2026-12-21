@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActividadController;
 use App\Http\Controllers\CiudadController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\TipoActividadController;
@@ -48,6 +49,11 @@ Route::middleware('auth')->group(function () {
     Route::resource('tipos-actividad', TipoActividadController::class)
         ->parameters(['tipos-actividad' => 'tipoActividad'])
         ->only(['index', 'show']);
+
+    // Actividades: cualquier usuario identificado puede crearlas;
+    // editar y borrar lo controla ActividadPolicy (creador o administrador)
+    Route::resource('actividades', ActividadController::class)
+        ->parameters(['actividades' => 'actividad']);
 });
 
 require __DIR__.'/auth.php';
