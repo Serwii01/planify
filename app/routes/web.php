@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CiudadController;
 use App\Http\Controllers\RolController;
+use App\Http\Controllers\TipoActividadController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('roles', RolController::class)
             ->parameters(['roles' => 'rol'])
             ->except(['index', 'show']);
+
+        Route::resource('tipos-actividad', TipoActividadController::class)
+            ->parameters(['tipos-actividad' => 'tipoActividad'])
+            ->except(['index', 'show']);
     });
 
     // Consultas disponibles para usuarios autenticados
@@ -38,6 +43,10 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('roles', RolController::class)
         ->parameters(['roles' => 'rol'])
+        ->only(['index', 'show']);
+
+    Route::resource('tipos-actividad', TipoActividadController::class)
+        ->parameters(['tipos-actividad' => 'tipoActividad'])
         ->only(['index', 'show']);
 });
 
